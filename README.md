@@ -1,37 +1,39 @@
 # FurnitureOS V2
 
-A multi-shop furniture storefront and shop-owner dashboard built with React, TypeScript, Vite, and Supabase.
+A responsive multi-shop furniture storefront and shop-owner dashboard built with React, TypeScript, Vite, and Supabase.
 
-## Included in this build
+## Implemented
 
-- Email/password account registration and sign-in for shop owners.
-- One shop per owner account, with a public storefront at `/shop/<slug>`.
-- Furniture product listing with category, price, stock, and image URL.
-- Customer cart and checkout form (name, phone, delivery address).
-- Shop-owner product and order views.
-- PostgreSQL order creation that reads prices from the database, validates stock, and decrements stock transactionally.
-- Row Level Security on all application tables and owner-scoped access.
-- Offline/manual order handling only. **No payment gateway or online payment collection is included.**
+- Email/password account registration and sign-in.
+- Shop-owner workspace for shop setup, product listing, order viewing, and storefront sharing.
+- Public shop pages at `/shop/<slug>`.
+- Furniture product cards with category, price, stock, and image URL.
+- Shop owners can publish or hide products.
+- Customer cart and checkout with name, phone, and delivery address.
+- Optional customer accounts on storefronts, with personal order history.
+- Shop owners can update order status: pending, confirmed, preparing, shipped, delivered, or cancelled.
+- Database checkout validates products and stock, creates order items, and reduces stock atomically.
+- Row Level Security on all application tables with owner/customer-scoped policies.
+- Offline/manual order handling only. **No online payment gateway or payment collection is included.**
 
-## Tech stack
+## Technology
 
-- React 18 + TypeScript + Vite
-- Supabase Auth + PostgreSQL
-- Vercel-ready SPA routing
+- React 18, TypeScript, Vite
+- Supabase Auth and PostgreSQL
+- Vercel-ready single-page app routing
 
-## Supabase setup
+## Supabase configuration
 
-1. Create a Supabase project.
-2. Apply the SQL migrations in `supabase/migrations` in numerical order. The live project used during development is in the Mumbai region.
-3. Copy the Project URL and the publishable key (or legacy anon key) from Supabase Project Settings → API.
-4. Set these frontend environment variables in the hosting provider:
+The connected Supabase project is in the Mumbai region. The database has the core tables `shops`, `products`, `orders`, and `order_items`, plus customer order ownership and RLS policies.
 
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
+Set these frontend environment variables in the hosting provider:
 
-5. In Supabase Authentication → URL Configuration, add the local and production site URLs. Configure email confirmation and a production SMTP sender before public launch.
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY` (a Supabase publishable key is also accepted)
 
-Never put a Supabase service-role or secret key in frontend environment variables.
+Use the values from Supabase Project Settings → API. Never expose a Supabase service-role key or secret key in frontend code.
+
+For authentication, configure the local and production site URLs in Supabase Authentication → URL Configuration. Configure email confirmation and a production SMTP sender before public launch.
 
 ## Run locally
 
@@ -43,33 +45,31 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open the local Vite URL shown in the terminal.
-
 ## Deploy
 
-Import this repository into Vercel. Use:
+Import this repository into Vercel.
+
 - Framework preset: Vite
 - Build command: `npm run build`
 - Output directory: `dist`
 - Environment variables: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`
 
-The included `vercel.json` routes storefront URLs back to the SPA.
+The included `vercel.json` handles storefront routes. GitHub Actions is configured to run type checking and a production build on pushes and pull requests.
 
-## Current limitations — not yet production complete
+## Not yet complete / launch blockers
 
-- Hosting has not yet been connected and a live deployment has not been verified.
-- There is no platform-admin dashboard or admin role assignment yet.
-- Customers can place guest orders; separate customer accounts and order history are not implemented.
-- Each owner account can create one shop. Multiple shops are supported across different owner accounts.
-- Categories are currently free-text product fields, not a separately managed category catalogue.
-- Product images use an image URL; direct file upload is not implemented.
-- No payment gateway, tax/invoice, shipping integration, or automated SMS/WhatsApp/email order notifications.
-- Build and end-to-end tests must pass in CI and against a configured deployment before production use.
+- Vercel is not yet connected and a live deployment has not been verified.
+- A platform-admin dashboard and secure admin-role provisioning are not implemented.
+- The current shop-owner UI selects a single shop per owner account; multi-shop management by one owner still needs to be completed.
+- Categories are free-text fields rather than a managed category catalogue.
+- Product images are entered as URLs; direct image upload is not implemented.
+- Customer order history is available only for orders placed while signed in; guest orders are not linked to a customer account.
+- Automated email/SMS/WhatsApp notifications, invoices, tax handling, and shipping integrations are not implemented.
+- CI and end-to-end tests must pass against a configured deployment before public production use.
 
 ## Security notes
 
-- RLS is enabled on `shops`, `products`, `orders`, and `order_items`.
-- Direct anonymous table access is revoked. Public storefront and checkout use narrowly scoped database RPC functions.
-- Public checkout RPCs are SECURITY DEFINER by design because anonymous customers do not have direct table write permissions. They validate shop, product ownership, quantity, and stock, and use a fixed search path.
-- Shop creation is SECURITY INVOKER and requires an authenticated user with an owner-matching insert policy.
-- Review Supabase Security Advisor findings before production. The remaining SECURITY DEFINER warnings relate to the public storefront and guest checkout RPCs, which are intentionally callable by customers.
+- RLS is enabled on all four application tables.
+- Customers can read only their own signed-in orders; shop owners can read and update orders for their own shop.
+- Public storefront and guest checkout use narrowly scoped database RPC functions. The checkout function validates input, confirms every product belongs to the requested shop, locks stock rows, and calculates prices from the database.
+- The remaining Supabase security warnings concern the two public RPC functions (`storefront` and `place_order`), which must be callable by anonymous customers. Review the linked Supabase Security Advisor findings before a public launch.
