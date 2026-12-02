@@ -1,0 +1,1 @@
+Deploy robots.txt and sitemap.xml from a server-rendered SEO layer before production indexing.

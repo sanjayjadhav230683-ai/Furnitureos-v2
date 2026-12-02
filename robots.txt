@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Replace sitemap URL with your production sitemap endpoint once generated.
