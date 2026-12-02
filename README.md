@@ -56,10 +56,22 @@ Import this repository into Vercel.
 
 The included `vercel.json` handles storefront routes. GitHub Actions is configured to run type checking and a production build on pushes and pull requests.
 
+## Platform administrator setup
+
+The admin dashboard is included and protected by the `platform_admins` table and row-level security. No account is made an administrator automatically. After the intended administrator has registered, the project owner must run this SQL in the Supabase SQL Editor, replacing the email with the exact administrator email:
+
+```sql
+insert into public.platform_admins (user_id)
+select id from auth.users where lower(email)=lower('admin@example.com')
+on conflict (user_id) do nothing;
+```
+
+Only run this for an account you control. The administrator can then sign in and open the Admin tab. Do not expose a service-role key in the website.
+
 ## Not yet complete / launch blockers
 
 - Vercel is not yet connected and a live deployment has not been verified.
-- A platform-admin dashboard and secure admin-role provisioning are not implemented.
+- The admin dashboard is implemented; an administrator account still needs to be explicitly assigned using the SQL above.
 - The current shop-owner UI selects a single shop per owner account; multi-shop management by one owner still needs to be completed.
 - Categories are free-text fields rather than a managed category catalogue.
 - Product images are entered as URLs; direct image upload is not implemented.
