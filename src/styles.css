@@ -96,3 +96,52 @@
 .store-footer>span{font-size:8px;letter-spacing:2px;color:#c9a86c}
 @media(max-width:760px){.store-header{padding:18px 20px;flex-wrap:wrap}.store-nav{order:3;width:100%;justify-content:center;gap:26px;padding-top:8px}.store-hero{padding:35px 20px 45px;grid-template-columns:1fr;gap:25px}.hero-copy{padding:10px 0}.hero-copy h1{font-size:54px}.hero-image{height:330px}.hero-stamp{right:15px;bottom:25px;width:82px;height:82px;font-size:10px}.promise-strip{gap:13px 25px;font-size:8px}.collection-section{padding:65px 20px}.section-heading{display:block}.section-heading>p{margin-top:15px}.store-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.store-product{padding:8px}.store-product-image{height:190px}.store-product-info{display:block;padding:12px 3px 7px}.store-product-info h3{font-size:18px}.store-product-info strong{display:block;padding-top:8px}.story-band{padding:60px 22px;grid-template-columns:1fr;gap:25px}.story-mark{width:95px;height:95px;font-size:48px}.story-mark span{font-size:20px}.customer-section{padding:65px 20px;grid-template-columns:1fr;gap:25px}.customer-intro h2{font-size:42px}.cart-section{padding:60px 20px;grid-template-columns:1fr;gap:25px}.store-footer{padding:28px 20px;display:grid;gap:14px}.store-notice{margin:15px 20px}}
 @media(max-width:390px){.store-grid{grid-template-columns:1fr}.store-product-image{height:250px}.store-brand{font-size:21px}.bag-link{padding:8px 10px}}
+
+
+/* FurnitureOS premium owner workspace — walnut, champagne gold and ivory */
+.shell{--owner-ink:#281d13;--owner-brown:#392719;--owner-gold:#b58a48;--owner-gold-light:#d8bd88;--owner-cream:#f6f0e5;max-width:1240px;padding:24px 28px 70px;color:var(--owner-ink);background:linear-gradient(145deg,#fbf8f1,#f1e9dc);min-height:100vh}
+.shell>header{border-bottom:1px solid #d9c8a8;padding:12px 0 22px}
+.shell .brand{font-size:29px;color:#302116;letter-spacing:.5px}
+.shell>header .brand:after{content:"  ✦";font:14px 'DM Sans',sans-serif;color:#b58a48}
+.shell>header span{color:#806e58}
+.shell .hero{padding:48px 30px 42px;margin:25px 0 22px;background:linear-gradient(110deg,#2b1e14ed,#493321e8),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=80') center/cover;border:1px solid #b58a48;box-shadow:0 12px 35px #39271918;position:relative;overflow:hidden}
+.shell .hero:after{content:"";position:absolute;inset:12px;border:1px solid #d4b77955;pointer-events:none}
+.shell .hero .eyebrow{color:#dfc48c;letter-spacing:3px}
+.shell .hero h1{color:#fff4df;font:500 clamp(38px,6vw,58px) 'Playfair Display',serif;position:relative;z-index:1}
+.shell .hero p:not(.eyebrow){color:#e1d2b8;position:relative;z-index:1}
+.shell .shop-switcher,.shell .panel,.shell .stats>div,.shell .product{background:#fffdf8;border:1px solid #e2d4bc;border-radius:3px;box-shadow:0 8px 24px #4a32150b}
+.shell .shop-switcher{padding:18px 20px}
+.shell .shop-switcher b,.shell .panel h2,.shell .panel h3{font-family:'Playfair Display',serif;color:#342416}
+.shell nav{padding:10px 0;border-bottom:1px solid #dfd0b5;gap:8px}
+.shell nav button,.shell .shop-options button{border-radius:2px;text-transform:capitalize;letter-spacing:.3px}
+.shell button:not(.secondary){background:linear-gradient(110deg,#98703a,#c4a064 55%,#a47a3e);color:#fff8eb;box-shadow:0 4px 12px #9b76351c}
+.shell button:not(.secondary):hover{filter:brightness(1.06)}
+.shell button.secondary{background:#eee6d8;color:#604a2d;border:1px solid #e0d0b2}
+.shell button.active{background:linear-gradient(110deg,#8c642f,#c5a36a);color:#fff8eb}
+.shell .stats{gap:16px}
+.shell .stats>div{padding:22px;position:relative;overflow:hidden}
+.shell .stats>div:after{content:"✦";position:absolute;right:15px;top:12px;color:#c6a66d;font-size:20px}
+.shell .stats small,.shell .product small{color:#9a805b;letter-spacing:.7px}
+.shell .stats h2{font:500 28px 'Playfair Display',serif;color:#352417;overflow-wrap:anywhere}
+.shell .grid{gap:20px}
+.shell .product{padding:13px}
+.shell .product img,.shell .placeholder{border-radius:2px}
+.shell .placeholder{background:linear-gradient(135deg,#8c6037,#3c281b);color:#e5c98d}
+.shell .product h3{font:500 22px 'Playfair Display',serif;color:#302217}
+.shell .product strong{color:#9c7138}
+.shell .panel{padding:25px;margin:22px 0}
+.shell input,.shell textarea{border:1px solid #dfd1b9;border-radius:2px;background:#fffefa;max-width:620px}
+.shell input:focus,.shell textarea:focus{outline:1px solid #b58a48;border-color:#b58a48}
+.shell .order{border-bottom:1px solid #e9dfcf;padding:17px 0}
+.shell .order b{color:#382719}
+.shell .order span{color:#9b733d}
+.shell .status-control select{border:1px solid #d8c5a3;border-radius:2px;background:#fffdf8}
+.shell a{color:#946b35}
+.shell footer{border-top:1px solid #dfd0b5;padding-top:22px;color:#8d795e;letter-spacing:.5px}
+.login{background:radial-gradient(circle at 20% 10%,#6b4b2c,#21180f 68%);font-family:'DM Sans',sans-serif}
+.login-card{background:#fbf7ee;border:1px solid #c6a66d;border-radius:3px;box-shadow:0 25px 70px #0005;padding:38px}
+.login-card .eyebrow{color:#a47b40;letter-spacing:3px}
+.login-card h1{font:500 40px/1.12 'Playfair Display',serif;color:#342416}
+.login-card>button:not(.secondary){background:linear-gradient(110deg,#98703a,#c4a064);border-radius:2px}
+.login-card>button.secondary{border-radius:2px}
+@media(max-width:600px){.shell{padding:16px 14px 50px}.shell .hero{padding:35px 22px}.shell .hero:after{inset:8px}.shell .brand{font-size:24px}.shell .stats>div{padding:16px}.shell .panel{padding:18px}}
