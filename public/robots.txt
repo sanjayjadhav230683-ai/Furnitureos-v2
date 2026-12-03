@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://furnitureos-v2-6hny.vercel.app/sitemap.xml
