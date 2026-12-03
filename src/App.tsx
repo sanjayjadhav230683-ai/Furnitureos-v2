@@ -24,7 +24,7 @@ export default function App(){
   const base=location.origin;
   const canonical=publicSlug?base+`/shop/${publicSlug}`:base+"/";
   const pageTitle=publicSlug?(shop?.name?`${shop.name} | Furniture Store | FurnitureOS`:`Furniture Store | FurnitureOS`):"FurnitureOS | Discover Independent Furniture Shops";
-  const pageDescription=publicSlug?(shop?.description||`Explore furniture, home collections and products from ${shop?.name||"this independent furniture shop"} on FurnitureOS.").slice(0,160):"Discover independent furniture shops, thoughtfully selected furniture, and beautiful home collections on FurnitureOS.";
+  const pageDescription=publicSlug?(shop?.description||`Explore furniture, home collections and products from ${shop?.name||"this independent furniture shop"} on FurnitureOS.`).slice(0,160):"Discover independent furniture shops, thoughtfully selected furniture, and beautiful home collections on FurnitureOS.";
   document.title=pageTitle;
   const setMeta=(key:string,value:string,property=false)=>{const selector=property?`meta[property="${key}"]`:`meta[name="${key}"]`;let node=document.head.querySelector(selector) as HTMLMetaElement|null;if(!node){node=document.createElement("meta");if(property)node.setAttribute("property",key);else node.setAttribute("name",key);document.head.appendChild(node)}node.content=value};
   setMeta("description",pageDescription);
