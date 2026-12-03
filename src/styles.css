@@ -250,3 +250,72 @@
 .login-card>button.secondary{background:#292a29;color:#e0d2b5;border:1px solid #665333}
 .login-card .notice{background:#302719;color:#f0d69b}
 @media(max-width:760px){.storefront .store-header{background:#111212}.storefront .collection-section,.storefront .customer-section{background:#151616}}
+
+
+/* FurnitureOS editorial luxury public homepage */
+.lux-home{--bg:#101111;--panel:#191a19;--gold:#d2ad68;--gold2:#a98549;--ivory:#f1eadc;--muted:#b8b0a2;background:var(--bg);color:var(--ivory);font-family:'DM Sans',sans-serif;overflow:hidden}
+.lux-home *{box-sizing:border-box}
+.lux-topline{background:#080909;color:#d8ba7b;text-align:center;padding:11px 15px;font-size:9px;letter-spacing:2px;font-weight:700;border-bottom:1px solid #58472c}
+.lux-topline span{padding:0 12px;color:#f3dfb2}
+.lux-header{max-width:1280px;margin:auto;padding:23px 38px;display:flex;align-items:center;justify-content:space-between;gap:25px;border-bottom:1px solid #39352d}
+.lux-logo{font:700 25px 'Playfair Display',serif;letter-spacing:1px;color:#f5eee2;text-decoration:none;line-height:1}
+.lux-logo>span{color:var(--gold)}
+.lux-logo small{display:block;font:600 8px 'DM Sans',sans-serif;letter-spacing:3px;color:#b79b68;margin-top:7px}
+.lux-header nav{display:flex;gap:30px;margin:0;padding:0;border:0}
+.lux-header nav a,.lux-footer>a:last-child{font-size:11px;color:#d0c7b7;text-decoration:none}
+.lux-header nav a:hover,.lux-footer>a:last-child:hover{color:var(--gold)}
+.lux-owner-link{font-size:10px;letter-spacing:.5px;color:#e3c783;text-decoration:none;border:1px solid #82683d;padding:12px 15px}
+.lux-owner-link span{margin-left:12px}
+.lux-hero{max-width:1280px;margin:auto;padding:62px 38px 72px;min-height:610px;display:grid;grid-template-columns:.86fr 1.14fr;align-items:center;gap:48px;position:relative}
+.lux-hero-copy{padding:25px 0;position:relative;z-index:1}
+.lux-eyebrow{font-size:9px;letter-spacing:2.8px;color:var(--gold);font-weight:700;margin:0 0 20px}
+.lux-hero h1,.lux-final h2{font:500 clamp(54px,6.5vw,88px)/.99 'Playfair Display',serif;letter-spacing:-2.5px;margin:0 0 25px;color:#f3ede2}
+.lux-hero h1 em,.lux-philosophy h2 em,.lux-why h2 em,.lux-final h2 em{font-weight:500;color:var(--gold)}
+.lux-lede{font-size:13px;line-height:1.95;color:var(--muted);max-width:405px;margin:0 0 30px}
+.lux-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:30px;background:linear-gradient(110deg,#96713a,#e0c27e 55%,#a17a3d);color:#171512;text-decoration:none;padding:16px 21px;font-size:10px;font-weight:700;letter-spacing:.7px;box-shadow:0 8px 25px #c19a5025}
+.lux-cta span{font-size:17px}
+.lux-signature{margin-top:50px;font-size:10px;color:#a89e8e;letter-spacing:.5px}
+.lux-signature span{color:var(--gold);margin-right:9px}
+.lux-hero-visual{position:relative;padding:0 0 20px 20px}
+.lux-hero-photo{height:470px;background:linear-gradient(0deg,#07070770,transparent 55%),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=90') center/cover;position:relative}
+.lux-hero-photo:after{content:"";position:absolute;inset:13px;border:1px solid #ffffff80}
+.lux-photo-caption{position:absolute;bottom:0;left:35px;color:#eee3ce;font-size:8px;letter-spacing:2px}
+.lux-photo-caption span{color:var(--gold);padding:0 8px}
+.lux-seal{position:absolute;right:-18px;bottom:28px;width:112px;height:112px;border-radius:50%;background:var(--gold);color:#191713;display:grid;place-content:center;text-align:center;font:600 11px/1.5 'Playfair Display',serif;letter-spacing:1px;transform:rotate(8deg);box-shadow:0 8px 28px #0008}
+.lux-seal b{font-size:16px}
+.lux-benefits{display:flex;justify-content:center;gap:6vw;flex-wrap:wrap;padding:22px 18px;background:#080909;border-top:1px solid #665333;border-bottom:1px solid #665333;color:#d9bd80;font-size:8px;letter-spacing:1.8px}
+.lux-collections{max-width:1280px;margin:auto;padding:100px 38px 110px}
+.lux-section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}
+.lux-section-head h2,.lux-philosophy h2,.lux-why h2{font:500 clamp(38px,5vw,58px)/1.08 'Playfair Display',serif;margin:0;color:#f1eadf}
+.lux-section-head h2 span{color:var(--gold)}
+.lux-section-head>p{max-width:390px;color:var(--muted);font-size:11px;line-height:1.9;margin:0 0 6px}
+.lux-collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.lux-collection-card{height:355px;position:relative;display:block;overflow:hidden;background:#252321;text-decoration:none;color:#f4eddf}
+.lux-collection-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070707cf,transparent 65%)}
+.lux-collection-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.lux-collection-card:hover img{transform:scale(1.06)}
+.lux-card-number{position:absolute;z-index:1;top:18px;left:18px;font-size:9px;letter-spacing:2px;color:#f0d9a6}
+.lux-card-copy{position:absolute;z-index:1;left:23px;bottom:24px;display:grid;gap:7px}
+.lux-card-copy b{font:500 27px 'Playfair Display',serif}
+.lux-card-copy small{font-size:9px;color:#d4c8b5;letter-spacing:.5px}
+.lux-card-arrow{position:absolute;z-index:1;right:22px;bottom:25px;color:#e6c67f;font-size:20px}
+.lux-philosophy{display:grid;grid-template-columns:1.05fr .95fr;min-height:540px;background:#1b1c1b;border-top:1px solid #4e402a;border-bottom:1px solid #4e402a}
+.lux-philosophy-image{min-height:540px;background:url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=85') center/cover}
+.lux-philosophy-copy{padding:80px clamp(35px,7vw,105px);align-self:center}
+.lux-philosophy h2{font-size:clamp(42px,5vw,61px);margin-bottom:22px}
+.lux-philosophy-copy>p:not(.lux-eyebrow){font-size:11px;line-height:2;color:#b9b0a2;max-width:390px;margin:0 0 28px}
+.lux-philosophy-copy>a{color:#e2c17d;text-decoration:none;font-size:10px;letter-spacing:.8px;border-bottom:1px solid #8c7041;padding-bottom:9px}
+.lux-philosophy-copy>a span{margin-left:15px}
+.lux-why{max-width:1280px;margin:auto;padding:100px 38px 105px;text-align:center}
+.lux-why h2{margin-bottom:48px}
+.lux-why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:left}
+.lux-why-grid article{border-top:1px solid #695536;padding:22px 12px 0}
+.lux-why-grid article>span{font-size:9px;color:var(--gold);letter-spacing:2px}
+.lux-why-grid h3{font:500 22px 'Playfair Display',serif;color:#f0e8db;margin:17px 0 10px}
+.lux-why-grid p{font-size:10px;line-height:1.9;color:#aaa192;max-width:300px}
+.lux-final{background:linear-gradient(90deg,#090a0af2,#111212dd),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85') center/cover;text-align:center;padding:90px 20px 100px;border-top:1px solid #76603b}
+.lux-final h2{font-size:clamp(43px,5.5vw,68px);margin-bottom:30px}
+.lux-footer{padding:32px max(25px,calc((100vw - 1204px)/2));background:#080909;border-top:1px solid #5d4a2d;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.lux-footer p{font-size:10px;color:#a99d89}
+@media(max-width:800px){.lux-header{padding:19px 20px;flex-wrap:wrap}.lux-header nav{order:3;width:100%;justify-content:center;gap:22px}.lux-hero{padding:45px 22px 58px;grid-template-columns:1fr;gap:25px}.lux-hero h1{font-size:61px}.lux-hero-visual{padding-left:0}.lux-hero-photo{height:350px}.lux-seal{right:5px;width:88px;height:88px;font-size:9px}.lux-benefits{gap:14px 25px}.lux-collections{padding:70px 20px}.lux-section-head{display:block}.lux-section-head>p{margin-top:15px}.lux-collection-grid{gap:12px}.lux-collection-card{height:260px}.lux-card-copy{left:14px;bottom:17px}.lux-card-copy b{font-size:21px}.lux-card-copy small{font-size:8px}.lux-card-arrow{right:13px;bottom:18px}.lux-philosophy{grid-template-columns:1fr}.lux-philosophy-image{min-height:310px}.lux-philosophy-copy{padding:55px 24px 65px}.lux-why{padding:70px 22px}.lux-why-grid{gap:14px}.lux-why-grid h3{font-size:19px}}
+@media(max-width:520px){.lux-topline{font-size:7px;letter-spacing:1px}.lux-topline span{padding:0 5px}.lux-logo{font-size:22px}.lux-owner-link{font-size:9px;padding:10px}.lux-header nav{gap:16px}.lux-header nav a{font-size:10px}.lux-hero h1{font-size:54px}.lux-hero-photo{height:300px}.lux-signature{margin-top:32px}.lux-collection-grid{grid-template-columns:1fr}.lux-collection-card{height:310px}.lux-why-grid{grid-template-columns:1fr;gap:25px}.lux-why-grid article{padding-top:17px}.lux-footer{display:grid;justify-items:start}.lux-footer p{margin:0}}
